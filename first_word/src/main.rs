@@ -1,6 +1,6 @@
-fn first_word(s: &String) -> usize {
+fn first_word(s: &str) -> &str {
     let bytes = s.as_bytes();
-    
+
     for (i, &item) in bytes.iter().enumerate() {
         if item == b' ' {
             return &s[0..i];
@@ -10,5 +10,7 @@ fn first_word(s: &String) -> usize {
 }
 
 fn main() {
-    println!("Hello, world!");
+    let phrase = String::from("hello world");
+    let word = first_word(&phrase);
+    println!("First word: {}", word);
 }
